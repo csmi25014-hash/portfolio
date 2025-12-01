@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio | 及川満月</title>
+    <!-- Font Awesome CDN for icons (外部画像不使用の要件に対応) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* --- CSS Global Variables & Reset --- */
+        :root {
+            --primary-color: #0077C0; /* 清潔感のある青 */
+            --secondary-color: #E6F3FF; /* 薄い青の背景 */
+            --text-color-dark: #2C3E50; /* 濃いグレー */
+            --text-color-light: #7F8C8D;
+            --border-color: #DDEEFF;
+            --font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            --max-width: 1000px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            color: var(--text-color-dark);
+            background-color: #FFFFFF;
+            padding-top: 70px; /* ヘッダーの高さ分 */
+        }
+
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- Header/Navigation --- */
+        .header {
+            background-color: #FFFFFF;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            height: 70px;
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+
+        .header-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav ul li {
+            margin-left: 30px;
+        }
+
+        .nav ul li a {
+            text-decoration: none;
+            color: var(--text-color-dark);
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .nav ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        /* --- Main Sections --- */
+        section {
+            padding: 80px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 60px;
+            color: var(--primary-color);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary-color);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* --- Profile Section --- */
+        #profile {
+            background-color: var(--secondary-color);
+            text-align: center;
+            padding: 120px 20px;
+        }
+
+        .profile-icon {
+            font-size: 4.5rem;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            border: 4px solid var(--primary-color);
+            border-radius: 50%;
+            padding: 20px;
+            display: inline-block;
+        }
+
+        #profile h1 {
+            font-size: 3.5rem;
+            margin-bottom: 5px;
+            color: var(--text-color-dark);
+        }
+
+        #profile p {
+            font-size: 1.3rem;
+            color: var(--text-color-light);
+            font-weight: 300;
+        }
+
+        /* --- Gakuchika Section --- */
+        #gacuchika {
+            background-color: #FFFFFF;
+        }
+
+        .gacuchika-content {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .gacuchika-box {
+            padding: 30px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .gacuchika-box h3 {
+            font-size: 1.6rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            border-bottom: 2px dashed var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .gacuchika-section {
+            margin-bottom: 25px;
+            padding-left: 40px;
+            position: relative;
+        }
+
+        .gacuchika-section i {
+            position: absolute;
+            left: 0;
+            top: 5px;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+        }
+
+        .gacuchika-section h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--text-color-dark);
+            font-weight: 700;
+        }
+
+        .gacuchika-section p {
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .gacuchika-section strong {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        /* --- Footer --- */
+        .footer {
+            text-align: center;
+            padding: 25px 0;
+            background-color: var(--text-color-dark);
+            color: #ECF0F1;
+            font-size: 0.85rem;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            body {
+                padding-top: 60px;
+            }
+            .header {
+                height: 60px;
+            }
+            .header-title {
+                font-size: 1.5rem;
+            }
+            .nav ul {
+                display: none; /* スマホではナビゲーションを非表示にし、シンプルに */
+            }
+            section {
+                padding: 60px 0;
+            }
+            .section-title {
+                font-size: 1.8rem;
+                margin-bottom: 40px;
+            }
+            #profile {
+                padding: 80px 20px;
+            }
+            #profile h1 {
+                font-size: 2.5rem;
+            }
+            #profile p {
+                font-size: 1.1rem;
+            }
+            .profile-icon {
+                font-size: 3.5rem;
+                padding: 15px;
+            }
+            .gacuchika-section {
+                padding-left: 0;
+            }
+            .gacuchika-section i {
+                position: static;
+                margin-right: 10px;
+            }
+            .gacuchika-box {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. ヘッダー -->
+    <header class="header">
+        <div class="container">
+            <a href="#" class="header-title">My Portfolio</a>
+            <nav class="nav">
+                <ul>
+                    <li><a href="#profile">自己紹介</a></li>
+                    <li><a href="#gacuchika">ガクチカ</a></li>
+                    <!-- スキルやプロジェクトセクションをここに追加する想定 -->
+                    <li><a href="#contact">コンタクト</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 2. 自己紹介 -->
+    <section id="profile">
+        <div class="container">
+            <i class="fa-solid fa-laptop-code profile-icon" aria-hidden="true"></i>
+            <h1>及川 満月</h1>
+            <p>日本大学理工学部応用情報工学科 所属</p>
+            <p style="margin-top: 15px;">
+                情報科学とエンジニアリングを専攻しています。目標設定、計画立案、そしてそれをやり遂げる「継続力」を自身の最大の強みとして、Webフロントエンド技術を中心に学んでいます。
+            </p>
+        </div>
+    </section>
+
+    <!-- 3. 学生時代に力を入れたこと（ガクチカ） -->
+    <section id="gacuchika">
+        <div class="container">
+            <h2 class="section-title">学生時代に最も力を入れたこと (Gakuchika)</h2>
+            
+            <div class="gacuchika-content">
+                <div class="gacuchika-box">
+                    <h3>コミットメントと継続による自己変革プロジェクト</h3>
+
+                    <!-- 課題分析セクション -->
+                    <div class="gacuchika-section">
+                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                        <h4>課題の特定と分析 (Analysis)</h4>
+                        <p>
+                            私は学生時代、体重65kg、体脂肪率30%という**高度肥満**の状態でした。これは、技術的な課題と同様に、まずは現状を正確に把握する必要があると考えました。原因を分析したところ、**間食のスイーツの食べ過ぎ**と**慢性的な運動不足**だと判明しました。
+                        </p>
+                    </div>
+
+                    <!-- 解決策と実行セクション -->
+                    <div class="gacuchika-section">
+                        <i class="fa-solid fa-list-check" aria-hidden="true"></i>
+                        <h4>具体的な行動計画と実行 (Action Plan & Execution)</h4>
+                        <p>
+                            この問題を解決するため、私は生活習慣の改善を**徹底的**に行いました。
+                        </p>
+                        <ul style="list-style-type: none; padding-left: 20px;">
+                            <li style="margin-bottom: 5px;"><strong>食事戦略：</strong> 間食のスイーツを完全に絶ち、食習慣をリセットしました。</li>
+                            <li style="margin-bottom: 5px;"><strong>運動戦略（筋力）：</strong> **週に3回の筋力トレーニング**を徹底し、**スクワット50回**に加え、**リングフィットアドベンチャー**というゲームを活用し、楽しみながら継続する仕組みを作りました。</li>
+                            <li><strong>運動戦略（有酸素）：</strong> **週末にランニング**を行うことを習慣化させ、バランスの取れたトレーニング体系を確立しました。</li>
+                        </ul>
+                    </div>
+
+                    <!-- 結果と教訓セクション -->
+                    <div class="gacuchika-section">
+                        <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+                        <h4>達成結果と得られた教訓 (Result & Learning)</h4>
+                        <p>
+                            このコミットメントと努力を継続した結果、体重は**50kgまで減少し**、体脂肪率も**10%に低下**するという目標を達成しました。この経験は、目標達成には**明確な決意**と、困難な道のりを乗り越えるための**継続力**が極めて重要であると学びました。この学びは、難易度の高いプログラミング課題や長期的な開発プロジェクトに取り組む上での私の核となっています。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- （補足：スキルやプロジェクトセクションもこの下に追加できます） -->
+
+    <!-- 4. フッター -->
+    <footer class="footer">
+        <div class="container">
+            &copy; 2024 Oikawa Mitsuki All Rights Reserved.
+        </div>
+    </footer>
+
+</body>
+</html>
